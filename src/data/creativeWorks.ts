@@ -1,0 +1,213 @@
+import { CreativeWork } from '../types/index.ts';
+
+export const CREATIVE_WORKS: CreativeWork[] = [
+  // FEATURED SOCIAL MEDIA POSTER DESIGNS (Newly Added)
+  {
+    id: 'molektra-iron-tablets',
+    title: 'MOLEKTRA',
+    subtitle: 'Iron Tablets Promotional Poster',
+    category: 'Social Media Designs',
+    categoryLabel: 'Pharmaceutical Design',
+    imagePath: '/assets/aistudio/molektra_iron_tablets.png',
+    description:
+      'Commercial pharmaceutical social media promotional poster for MOLEKTRA pure iron tablets. Features health benefit highlights (healthy blood, energy boost, immunity), clean product packaging staging, and lifestyle wellness imagery.',
+    toolsUsed: ['Adobe Photoshop', 'Pharmaceutical Design', 'Commercial Retouching'],
+    aspectRatio: 'portrait',
+    featured: true,
+  },
+  {
+    id: 'orange-juice-poster',
+    title: 'ORANGE JUICE',
+    subtitle: 'Orange Drink Promotional Poster',
+    category: 'Social Media Designs',
+    categoryLabel: 'Beverage Advertisement',
+    imagePath: '/assets/aistudio/orange_juice_poster.png',
+    description:
+      'High-energy beverage promotional poster for fresh orange juice. Dynamic typography with bold "FRESH JUICE" backdrop, splashing fruit slices, product can center-stage, discount badge, and clear call-to-action.',
+    toolsUsed: ['Adobe Photoshop', 'Beverage Advertisement', 'Social Media Campaign'],
+    aspectRatio: 'portrait',
+    featured: true,
+  },
+  {
+    id: 'luxury-perfume-poster',
+    title: 'LUXURY PERFUME',
+    subtitle: 'Premium Perfume Promotional Poster',
+    category: 'Social Media Designs',
+    categoryLabel: 'Luxury Product Advertisement',
+    imagePath: '/assets/aistudio/luxury_perfume_poster.png',
+    description:
+      'High-end luxury perfume social media advertising poster. Features a sleek black and gold fragrance bottle resting on water ripple reflections, dramatic particle illumination, smoke effects, and refined gold typography.',
+    toolsUsed: ['Adobe Photoshop', 'Luxury Product Advertisement', 'Lighting & VFX'],
+    aspectRatio: 'portrait',
+    featured: true,
+  },
+
+  // PREVIOUS SOCIAL MEDIA DESIGNS (Preserved)
+  {
+    id: 'sneaker-poster',
+    title: 'Nike Air Force — "Be Unstoppable"',
+    subtitle: 'Sneaker Advertisement Poster',
+    category: 'Social Media Designs',
+    categoryLabel: 'Footwear Advertisement',
+    imagePath: '/assets/aistudio/Artboard_2_copy_0b29102e.jpg',
+    description:
+      'A high-octane commercial sneaker poster engineered for social feeds. Employs dynamic diagonal tension, bold red-and-white color blocking, kinetic perspective on a display plinth, and punchy typography.',
+    toolsUsed: ['Adobe Photoshop', 'Social Advertising', 'Layout Pacing'],
+    aspectRatio: 'portrait',
+  },
+  {
+    id: 'kitkat-poster',
+    title: 'KitKat Chunky Aero',
+    subtitle: 'KitKat Chocolate Poster',
+    category: 'Social Media Designs',
+    categoryLabel: 'Confectionery Advertisement',
+    imagePath: '/assets/aistudio/Artboard_2_ec563d40.jpg',
+    description:
+      'A bold product showcase poster for KitKat Chunky Aero. Features a dramatic 45-degree angle composition, high-contrast patriotic red-and-blue geometry, layered cross-section chocolate textures, and impactful typography.',
+    toolsUsed: ['Adobe Photoshop', 'Product Retouching', 'Social Media Art'],
+    aspectRatio: 'portrait',
+  },
+  {
+    id: 'burger-poster',
+    title: 'Super Delicious Burger',
+    subtitle: 'Burger Advertisement Poster',
+    category: 'Social Media Designs',
+    categoryLabel: 'Culinary Advertisement',
+    imagePath: '/assets/aistudio/burger_291d5bed.jpg',
+    description:
+      'A vibrant culinary promotional poster for social platforms. Features a stacked double-decker gourmet burger with floating fresh tomatoes and herbs, a dual-tone split background in deep burgundy and warm cream, and hand-drawn delivery callouts.',
+    toolsUsed: ['Adobe Photoshop', 'Food Retouching', 'Commercial Poster'],
+    aspectRatio: 'portrait',
+  },
+  {
+    id: 'avora-chai-shop',
+    title: 'AVORA Chai Shop',
+    subtitle: 'Social Media Poster Design',
+    category: 'Social Media Designs',
+    categoryLabel: 'Food & Beverage Advertising',
+    imagePath: '/assets/aistudio/image_d2902963.png',
+    description:
+      'A creative and refreshing promotional poster designed for AVORA Chai Shop, highlighting its tea brand identity with natural green elements and an attractive chai visual.',
+    toolsUsed: ['Adobe Photoshop', 'Food & Beverage Advertising'],
+    aspectRatio: 'portrait',
+  },
+
+  // PREVIOUS LOGO DESIGNS (Preserved)
+  {
+    id: 'suvexa-interiors',
+    title: 'SUVEXA Interiors',
+    subtitle: 'Interior Design Studio Logomark',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/22_72f98fc6.jpg',
+    description:
+      'A sleek, dynamic brandmark design created for SUVEXA Interiors. The concept pairs stylized yellow and charcoal interlocking "S" curves with balanced modern typography, conveying spatial flow, elegance, and architectural harmony.',
+    toolsUsed: ['Adobe Illustrator', 'Vector Identity', 'Bézier Curves'],
+    aspectRatio: 'square',
+    bgColor: '#17181A',
+  },
+  {
+    id: 'rovexa-construction',
+    title: 'ROVEXA Construction',
+    subtitle: 'Architectural Construction Monogram',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/33_18407c74.jpg',
+    description:
+      'A powerful geometric "R" logomark crafted for ROVEXA Construction. Structural diagonal girders and precise right angles in warm gold rest against a deep chocolate canvas, evoking strength, durability, and engineering precision.',
+    toolsUsed: ['Adobe Illustrator', 'Geometric Grid', 'Brand Mark'],
+    aspectRatio: 'square',
+    bgColor: '#231816',
+  },
+  {
+    id: 'mavon-construction',
+    title: 'MAVON Construction',
+    subtitle: 'Heavy Structural Identity & Mark',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/444_a0d5b2f2.jpg',
+    description:
+      'A bold architectural identity combining an angular black "M" structure intersecting with a golden structural pillar and circular summit. Paired with wide, modern typography to symbolize monumental engineering.',
+    toolsUsed: ['Adobe Illustrator', 'Structural Geometry', 'Vector Art'],
+    aspectRatio: 'square',
+    bgColor: '#FFFFFF',
+  },
+  {
+    id: 'aroma-cafe',
+    title: 'AROMA Cafe',
+    subtitle: 'Artisan Coffee Brandmark',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/Artboard_1_626dfe81.png',
+    description:
+      'An organic cafe and coffeehouse emblem uniting the letterform "A" with a stylized golden leaf and subtle aroma swirl. Set against a rich roasted-bean background to communicate warmth, handcrafted quality, and hospitality.',
+    toolsUsed: ['Adobe Illustrator', 'Brand Identity', 'Custom Lettering'],
+    aspectRatio: 'square',
+    bgColor: '#241518',
+  },
+  {
+    id: 'pure-water-logo',
+    title: 'PURE',
+    subtitle: 'Water Brand Monogram & Wordmark',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/Artboard_1_af3ac5c4.jpg',
+    description:
+      'Clean and refreshing brand identity for PURE featuring a fluid sky-blue water droplet integrated with a stylized "P" monogram, anchored by bold deep-navy serif typography.',
+    toolsUsed: ['Adobe Illustrator', 'Vector Identity', 'Logo Design'],
+    aspectRatio: 'landscape',
+    bgColor: '#FFFFFF',
+  },
+  {
+    id: 'elvex-agency-logo',
+    title: 'ELVEX',
+    subtitle: 'Digital Marketing Agency Logomark',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/Artboard_2_7782d8c5.jpg',
+    description:
+      'Dynamic agency brandmark for ELVEX uniting an aerodynamic blue geometric "E" emblem with bold, slanted wordmark typography engineered for modern digital branding.',
+    toolsUsed: ['Adobe Illustrator', 'Brand Identity', 'Geometric Mark'],
+    aspectRatio: 'landscape',
+    bgColor: '#FFFFFF',
+  },
+  {
+    id: 'xentrix-gym-logo',
+    title: 'XENTRIX Unisex Gym',
+    subtitle: 'Fitness & Athletic Brand Identity',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/Artboard_3_6e79ccbb.jpg',
+    description:
+      'High-impact fitness emblem for XENTRIX Unisex Gym combining dual interlocking black and crimson flexing arms with sharp, stencil-sliced athletic typography.',
+    toolsUsed: ['Adobe Illustrator', 'Athletic Branding', 'Vector Art'],
+    aspectRatio: 'landscape',
+    bgColor: '#FFFFFF',
+  },
+  {
+    id: 'craftal-interiors-logo',
+    title: 'CRAFTAL Interior Design Studio',
+    subtitle: 'Architectural & Interior Logomark',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/Artboard_4_8af32481.jpg',
+    description:
+      'Minimalist architectural brandmark for CRAFTAL Interior Design Studio featuring three interlocking geometric sectors balanced with vibrant teal display type and clean sub-lettering.',
+    toolsUsed: ['Adobe Illustrator', 'Geometric Grid', 'Studio Identity'],
+    aspectRatio: 'landscape',
+    bgColor: '#FFFFFF',
+  },
+  {
+    id: 'vanshka-bakery-logo',
+    title: 'Vanshka Cafe & Bakery',
+    subtitle: 'Artisan Bakery & Cafe Emblem',
+    category: 'Logo Design',
+    categoryLabel: 'Logo Design',
+    imagePath: '/assets/aistudio/Artboard_5_f5cd9906.jpg',
+    description:
+      'Warm, inviting visual identity for Vanshka Cafe & Bakery pairing a golden freshly-baked pastry icon and rising aroma lines with rich chocolate serif lettering and vibrant green accents.',
+    toolsUsed: ['Adobe Illustrator', 'Custom Lettering', 'Brand Mark'],
+    aspectRatio: 'landscape',
+    bgColor: '#FFFFFF',
+  },
+];

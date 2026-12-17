@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "BlenderProject": {
+      "title": "BlenderProject",
+      "description": "A 3D animation or modeling project created in Blender and showcased in the portfolio.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title of the Blender 3D animation project.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "description": "Short project description explaining modeling, lighting, or animation details.",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "Permanent HTTPS URL or bundled asset path to the MP4/WebM animation video.",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Permanent HTTPS URL or compact data preview for the custom video thumbnail.",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Video container MIME type.",
+          "enum": ["video/mp4", "video/webm"]
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original uploaded video file name.",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "durationLabel": {
+          "type": "string",
+          "description": "Formatted duration label such as 0:08.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the project is visible to public portfolio visitors."
+        },
+        "isHidden": {
+          "type": "boolean",
+          "description": "Soft-hide flag used when removing the bundled starter showcase project."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the portfolio admin who created the record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the project record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the project record was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "videoUrl",
+        "thumbnailUrl",
+        "mimeType",
+        "fileName",
+        "durationLabel",
+        "published",
+        "isHidden",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaHostingSettings": {
+      "title": "MediaHostingSettings",
+      "description": "Admin-only cloud media upload configuration (optional Cloudinary unsigned preset fallback).",
+      "type": "object",
+      "properties": {
+        "cloudinaryCloudName": {
+          "type": "string",
+          "description": "Optional Cloudinary cloud name for direct client-side video uploads.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "cloudinaryUploadPreset": {
+          "type": "string",
+          "description": "Optional Cloudinary unsigned upload preset name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the admin who updated settings.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when media hosting settings were last updated."
+        }
+      },
+      "required": [
+        "cloudinaryCloudName",
+        "cloudinaryUploadPreset",
+        "ownerId",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit admin allowlist entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/blenderProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/BlenderProject" },
+      "description": "Published and draft Blender 3D animation portfolio items."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/MediaHostingSettings" },
+      "description": "Admin-only site settings documents such as mediaHosting."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role allowlist documents."
+    }
+  }
+}

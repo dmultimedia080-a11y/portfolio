@@ -1,0 +1,173 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'nabajitkalita805@gmail.com'
+      );
+    }
+
+    // Strict Validation Blueprint for BlenderProject
+    function isValidBlenderProject(data) {
+      return data.keys().hasAll([
+          'title',
+          'description',
+          'videoUrl',
+          'thumbnailUrl',
+          'mimeType',
+          'fileName',
+          'durationLabel',
+          'published',
+          'isHidden',
+          'ownerId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title',
+          'description',
+          'videoUrl',
+          'thumbnailUrl',
+          'mimeType',
+          'fileName',
+          'durationLabel',
+          'published',
+          'isHidden',
+          'ownerId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 600 &&
+        data.videoUrl is string && data.videoUrl.size() >= 1 && data.videoUrl.size() <= 2048 &&
+        data.thumbnailUrl is string && data.thumbnailUrl.size() <= 2048 &&
+        data.mimeType is string && data.mimeType in ['video/mp4', 'video/webm'] &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255 &&
+        data.durationLabel is string && data.durationLabel.size() <= 24 &&
+        data.published is bool &&
+        data.isHidden is bool &&
+        data.ownerId is string &&
+        data.ownerId.size() >= 1 &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Strict Validation Blueprint for MediaHostingSettings
+    function isValidMediaHostingSettings(data) {
+      return data.keys().hasAll([
+          'cloudinaryCloudName',
+          'cloudinaryUploadPreset',
+          'ownerId',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'cloudinaryCloudName',
+          'cloudinaryUploadPreset',
+          'ownerId',
+          'updatedAt'
+        ]) &&
+        data.cloudinaryCloudName is string && data.cloudinaryCloudName.size() <= 120 &&
+        data.cloudinaryUploadPreset is string && data.cloudinaryUploadPreset.size() <= 120 &&
+        data.ownerId is string &&
+        data.ownerId.size() >= 1 &&
+        data.ownerId.size() <= 128 &&
+        data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.updatedAt is timestamp;
+    }
+
+    // Blender 3D Animation Projects
+    match /blenderProjects/{projectId} {
+      allow get: if (isValidId(projectId) && existing().published == true) || isAdmin();
+      allow list: if existing().published == true || isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidId(projectId) &&
+        isValidBlenderProject(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(projectId) &&
+        isValidBlenderProject(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'description',
+          'videoUrl',
+          'thumbnailUrl',
+          'mimeType',
+          'fileName',
+          'durationLabel',
+          'published',
+          'isHidden',
+          'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // Admin-Only Media Hosting Settings
+    match /siteSettings/{settingId} {
+      allow get: if isAdmin() && isValidId(settingId);
+      allow list: if isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidId(settingId) &&
+        isValidMediaHostingSettings(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(settingId) &&
+        isValidMediaHostingSettings(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'cloudinaryCloudName',
+          'cloudinaryUploadPreset',
+          'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    // Admin Allowlist (Read-only from client to prevent self-escalation)
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}
