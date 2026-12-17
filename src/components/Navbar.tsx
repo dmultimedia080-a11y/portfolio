@@ -23,6 +23,8 @@ export default function Navbar({ activeSection }: NavbarProps) {
     { label: 'Skills', href: '#skills' },
     { label: 'Works', href: '#creative-works' },
     { label: '3D Works', href: '#blender-projects' },
+    { label: 'Video Editing', href: '#video-editing' },
+    { label: 'Web Projects', href: '#web-projects' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -57,7 +59,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
         </a>
 
         {/* Zone 2: Clean single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#FAF8F2]/80">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-[#FAF8F2]/80">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (

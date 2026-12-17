@@ -11,6 +11,8 @@ import About from './components/About.tsx';
 import Skills from './components/Skills.tsx';
 import CreativeWorks from './components/CreativeWorks.tsx';
 import BlenderProjects from './components/BlenderProjects.tsx';
+import VideoEditing from './components/VideoEditing.tsx';
+import WebProjects from './components/WebProjects.tsx';
 import Contact from './components/Contact.tsx';
 import Footer from './components/Footer.tsx';
 
@@ -19,7 +21,7 @@ export default function App() {
 
   useEffect(() => {
     const handleScrollSpy = () => {
-      const sections = ['home', 'about', 'skills', 'creative-works', 'blender-projects', 'contact'];
+      const sections = ['home', 'about', 'skills', 'creative-works', 'blender-projects', 'video-editing', 'web-projects', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -60,6 +62,12 @@ export default function App() {
 
         {/* 3D Projects & Blender Animations */}
         <BlenderProjects />
+
+        {/* Video Editing Projects */}
+        <VideoEditing />
+
+        {/* My Web Projects */}
+        <WebProjects />
 
         {/* Contact: Let's Create Something Together */}
         <Contact />
